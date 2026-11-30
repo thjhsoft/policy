@@ -1,23 +1,257 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy</title>
+    <title>Privacy Policy — Chess Master</title>
     <style>
-        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
-        h1 { color: #333; }
+        :root {
+            --bg: #f8f7f3;
+            --card: #ffffff;
+            --text: #1c2220;
+            --muted: #5a6561;
+            --accent: #1f8a62;
+            --border: #dfe4e1;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121716;
+                --card: #1b2220;
+                --text: #eef2f0;
+                --muted: #a4b0ab;
+                --accent: #45b98b;
+                --border: #2c3733;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 18px 16px 36px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.68;
+            font-size: 15px;
+        }
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .lang-switch {
+            display: inline-flex;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 4px;
+        }
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+        h2 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            color: var(--accent);
+        }
+        p, ul {
+            margin: 0 0 10px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li { margin-bottom: 6px; }
+        p:last-child, ul:last-child { margin-bottom: 0; }
+        .meta {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .section-lang { display: none; }
+        .section-lang.active { display: block; }
     </style>
 </head>
 <body>
-    <h1>Privacy Policy</h1>
-    <p>Your privacy is important to us. This Privacy Policy explains how we collect, use, and protect your information.</p>
+<div class="container">
+    <div class="topbar">
+        <div class="meta">Chess Master (com.thjhsoft.game.chess)</div>
+        <div class="lang-switch" role="tablist" aria-label="Language">
+            <button id="btn-en" class="lang-btn active" type="button" onclick="setLang('en')">English</button>
+            <button id="btn-zh" class="lang-btn" type="button" onclick="setLang('zh')">简体中文</button>
+        </div>
+    </div>
 
-    <h2>AdMob Advertisements</h2>
-    <p>This application uses Google AdMob to display advertisements. AdMob may collect and use certain data, such as your device's advertising ID, to provide personalized ads and perform analytics.</p>
-    <p>For more information on how Google uses your data, please visit <a href="https://policies.google.com/technologies/ads">Google's Advertising Privacy & Terms</a>.</p>
+    <!-- English Version -->
+    <div id="content-en" class="section-lang active" lang="en">
+        <div class="card">
+            <h1>Privacy Policy</h1>
+            <p class="meta">Effective Date: April 2026 &bull; Developer: THJHSoft</p>
+            <p style="margin-top: 10px;">
+                Thank you for playing <strong>Chess Master</strong>. We respect your privacy and are committed to transparent data practices. This policy explains what information is stored locally, how third-party advertising services operate, and how you can manage your consent preferences.
+            </p>
+        </div>
 
-    <h2>Data Collection</h2>
-    <p>We do not collect any personally identifiable information directly. Game progress and settings are stored locally on your device.</p>
+        <div class="card">
+            <h2>1. Local Data Storage</h2>
+            <p>Chess Master does not require user registration or collect your name, address, or phone number on our servers. All gameplay data is stored locally on your device, including:</p>
+            <ul>
+                <li>Match history, saved games, and PGN/FEN records</li>
+                <li>Board, piece, 3D environment, language, and audio preferences</li>
+                <li>In-app gold coin balance earned through optional interactions</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>2. Google AdMob &amp; Advertising Services</h2>
+            <p>
+                Production builds of Chess Master integrate Google AdMob to display advertisements (App Open ads, occasional between-match Interstitial ads, and strictly opt-in Rewarded ads for bonus coins).
+            </p>
+            <p>
+                AdMob and its advertising partners may collect device identifiers (such as Google Advertising ID), IP address (for regional compliance and fraud prevention), diagnostics, and ad interaction metrics.
+            </p>
+            <p>
+                Learn more at <a href="https://policies.google.com/technologies/ads">Google Advertising Privacy &amp; Terms</a>.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>3. European Economic Area (EEA) &amp; GDPR Consent</h2>
+            <p>
+                If you are located in the European Economic Area (EEA), the United Kingdom, or Switzerland, Chess Master uses Google's User Messaging Platform (UMP) SDK to request your consent before initializing Google Mobile Ads or requesting personalized advertising.
+            </p>
+            <p>
+                Where applicable, you can review or update your advertising consent choices at any time from <strong>Settings &rarr; Privacy &amp; Ad Consent</strong>.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>4. Children's Privacy</h2>
+            <p>
+                Chess Master is not knowingly directed to collect personal information from children under the applicable age of digital consent. If you believe any information has been collected unintentionally, please contact us so we can address it promptly.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>5. Contact Us</h2>
+            <p>
+                If you have questions, suggestions, or privacy requests regarding Chess Master, please contact us at:<br>
+                <strong>Email:</strong> <a href="mailto:thjhsoft@gmail.com">thjhsoft@gmail.com</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Simplified Chinese Version -->
+    <div id="content-zh" class="section-lang" lang="zh-CN">
+        <div class="card">
+            <h1>隐私政策</h1>
+            <p class="meta">生效日期：2026年4月 &bull; 开发者：THJHSoft</p>
+            <p style="margin-top: 10px;">
+                感谢您使用<strong>Chess Master（国际象棋大师）</strong>。我们高度重视您的个人隐私与数据安全。本隐私政策旨在向您清晰说明本应用对本地数据的使用方式、第三方广告服务的合规机制，以及您管理隐私授权的权利。
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>1. 本地数据存储</h2>
+            <p>Chess Master 无需注册账号，也不会在自有服务器上收集您的姓名、手机号或个人身份信息。以下对局与偏好数据仅保存在您的设备本地：</p>
+            <ul>
+                <li>历史对局记录、保存的棋局及 PGN / FEN 棋谱数据</li>
+                <li>棋盘主题、棋子风格、3D 渲染画质、界面语言与音效设置</li>
+                <li>您通过主动互动获取的金币余额</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>2. Google AdMob 广告服务说明</h2>
+            <p>
+                Chess Master 正式版本集成 Google AdMob 广告服务，用于在合适场景展示开屏广告、对局间隔插屏广告，以及由用户主动选择观看并获取奖励的激励广告（Rewarded Ad）。
+            </p>
+            <p>
+                为提供广告展示、频次控制及反作弊校验，Google AdMob 及其合作方可能会处理设备广告标识符（如 Advertising ID）、粗略地区信息及广告交互统计数据。
+            </p>
+            <p>
+                详情请参阅：<a href="https://policies.google.com/technologies/ads">Google 广告隐私权与条款</a>。
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>3. 欧盟区（EEA）GDPR 合规与授权管理</h2>
+            <p>
+                针对欧洲经济区（EEA）、英国及瑞士地区用户，本应用接入 Google User Messaging Platform (UMP) 合规框架。在您完成隐私授权确认之前，应用会延迟初始化 AdMob 广告 SDK，不会提前发起广告请求。
+            </p>
+            <p>
+                欧盟区用户可随时前往应用内<strong>“设置 &rarr; 隐私与广告授权设置”</strong>重新查看或更改广告个性化及同意选项。
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>4. 未成年人保护</h2>
+            <p>
+                我们不会主动向未达到法定数字同意年龄的儿童收集个人敏感信息。如您对相关数据处理有任何疑问或需要协助移除，请随时通过下方邮箱联系我们。
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>5. 联系我们</h2>
+            <p>
+                如您对本隐私政策或 Chess Master 有任何疑问、反馈或合规咨询，欢迎通过邮件与我们联系：<br>
+                <strong>Email：</strong> <a href="mailto:thjhsoft@gmail.com">thjhsoft@gmail.com</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function setLang(lang) {
+        var isZh = (lang === 'zh');
+        document.getElementById('content-en').classList.toggle('active', !isZh);
+        document.getElementById('content-zh').classList.toggle('active', isZh);
+        document.getElementById('btn-en').classList.toggle('active', !isZh);
+        document.getElementById('btn-zh').classList.toggle('active', isZh);
+        document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+    }
+
+    (function initLang() {
+        var params = new URLSearchParams(window.location.search);
+        var queryLang = params.get('lang');
+        var hashLang = (window.location.hash || '').replace('#', '');
+        var browserLang = (navigator.language || '').toLowerCase();
+        var lang = queryLang || hashLang || (browserLang.indexOf('zh') === 0 ? 'zh' : 'en');
+        setLang(lang.indexOf('zh') === 0 ? 'zh' : 'en');
+    })();
+</script>
 </body>
 </html>
