@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - TileGlint</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #11182b;
+      --border: #253352;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .lang-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      color: #080d1a;
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: var(--accent);
+    }
+    .updated {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 18px 0 6px;
+      color: #f8fafc;
+    }
+    p, li {
+      font-size: 14px;
+      color: var(--text);
+    }
+    a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-bar" id="langBar"></div>
+    <div class="card" id="policyContent"></div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        label: "English",
+        title: "Privacy Policy",
+        updated: "Effective Date: 2026-12-01",
+        intro: "TileGlint respects your privacy. This Privacy Policy explains how information is handled when you use our mobile game.",
+        s1Title: "1. Information We Collect",
+        s1Body: "We do not directly collect, store, or sell your personal information such as your name, address, or phone number. Game progress and preferences are stored locally on your device.",
+        s2Title: "2. Advertising & Third-Party Services",
+        s2Body: "Our app uses Google AdMob to display advertisements (including App Open, Interstitial, and optional Rewarded Ads). AdMob and its partners may collect device identifiers, IP address, and ad interaction data in accordance with Google's Privacy Policy and applicable regional regulations.",
+        s3Title: "3. GDPR & Regional Consent (EEA/UK)",
+        s3Body: "For users in the European Economic Area (EEA) and the UK, we use Google's User Messaging Platform (UMP) to request your consent before initializing advertising SDKs. You can update your consent preferences anytime from the Settings menu.",
+        s4Title: "4. Children's Privacy",
+        s4Body: "This app is not directed to children under the age of 13 (or the minimum age required in your jurisdiction), and we do not knowingly collect personal data from children.",
+        s5Title: "5. Contact Us",
+        s5Body: "If you have any questions about this Privacy Policy, please contact us at: "
+      },
+      "zh-CN": {
+        label: "简体中文",
+        title: "隐私政策",
+        updated: "生效日期：2026-12-01",
+        intro: "TileGlint 非常重视您的隐私。本隐私政策旨在说明您在使用本游戏时相关信息的处理方式。",
+        s1Title: "1. 信息收集",
+        s1Body: "我们不会直接收集、存储或出售您的姓名、地址、电话等个人身份信息。您的游戏进度和偏好设置仅保存在您的设备本地。",
+        s2Title: "2. 广告与第三方服务",
+        s2Body: "本应用使用 Google AdMob 展示广告（包括开屏广告、插屏广告和可选的激励视频广告）。AdMob 及其合作伙伴可能会根据 Google 隐私政策及适用法律收集设备标识符、IP 地址和广告互动数据。",
+        s3Title: "3. GDPR 与地区隐私同意（欧洲经济区/英国）",
+        s3Body: "针对欧洲经济区 (EEA) 和英国用户，我们使用 Google User Messaging Platform (UMP) 在初始化广告 SDK 前征求您的同意。您可随时在“设置”菜单中更改您的隐私同意选项。",
+        s4Title: "4. 未成年人保护",
+        s4Body: "本应用不面向 13 周岁以下（或您所在地区规定的最低年龄）的儿童，我们不会故意收集儿童的个人数据。",
+        s5Title: "5. 联系我们",
+        s5Body: "如您对本隐私政策有任何疑问，请通过以下邮箱联系我们："
+      },
+      "zh-TW": {
+        label: "繁體中文",
+        title: "隱私權政策",
+        updated: "生效日期：2026-12-01",
+        intro: "TileGlint 重視您的隱私權。本隱私權政策說明您在使用本遊戲時資訊的處理方式。",
+        s1Title: "1. 資訊收集",
+        s1Body: "我們不會直接收集、儲存或出售您的姓名、地址或電話等個人資料。您的遊戲進度與設定僅儲存在您的裝置本機。",
+        s2Title: "2. 廣告與第三方服務",
+        s2Body: "本應用程式使用 Google AdMob 顯示廣告（包含開屏廣告、插頁式廣告及可選的獎勵式廣告）。AdMob 及其合作夥伴可能會依據 Google 隱私權政策收集裝置識別碼、IP 位址及廣告互動資料。",
+        s3Title: "3. GDPR 與地區同意（EEA/英國）",
+        s3Body: "針對歐洲經濟區 (EEA) 與英國使用者，我們使用 Google UMP 在初始化廣告 SDK 前取得您的同意。您隨時可在設定選單中更新隱私偏好。",
+        s4Title: "4. 兒童隱私",
+        s4Body: "本應用程式非針對 13 歲以下兒童設計，我們不會刻意收集兒童的個人資料。",
+        s5Title: "5. 聯絡我們",
+        s5Body: "若您對本隱私權政策有任何疑問，請透過電子郵件聯絡我們："
+      },
+      ja: {
+        label: "日本語",
+        title: "プライバシーポリシー",
+        updated: "施行日：2026-12-01",
+        intro: "TileGlint はお客様のプライバシーを尊重します。本ポリシーでは、本ゲーム利用時の情報の取り扱いについて説明します。",
+        s1Title: "1. 収集する情報",
+        s1Body: "当アプリは氏名、住所、電話番号などの個人情報を直接収集・保存・販売しません。ゲームの進行状況や設定は端末内にローカル保存されます。",
+        s2Title: "2. 広告および第三者サービス",
+        s2Body: "当アプリは Google AdMob を使用して広告（アプリ起動広告、インタースティシャル広告、任意のリワード広告）を表示します。AdMob およびパートナーは、Google のプライバシーポリシーに従いデバイス識別子や広告利用データを収集する場合があります。",
+        s3Title: "3. GDPR および同意管理（EEA/英国）",
+        s3Body: "EEA および英国のユーザーに対しては、Google UMP を用いて広告 SDK の初期化前に同意を取得します。設定メニューからいつでも同意設定を変更できます。",
+        s4Title: "4. お子様のプライバシー",
+        s4Body: "当アプリは 13 歳未満の児童を対象としておらず、意図的に個人情報を収集することはありません。",
+        s5Title: "5. お問い合わせ",
+        s5Body: "本プライバシーポリシーに関するご質問は、以下までご連絡ください："
+      },
+      ko: {
+        label: "한국어",
+        title: "개인정보 처리방침",
+        updated: "시행일: 2026-12-01",
+        intro: "TileGlint는 사용자의 개인정보를 소중히 여깁니다. 본 방침은 앱 이용 시 정보 처리 방식을 설명합니다.",
+        s1Title: "1. 수집하는 정보",
+        s1Body: "당사는 이름, 주소, 전화번호 등 개인정보를 직접 수집, 저장 또는 판매하지 않습니다. 게임 진행 상황과 설정은 기기에 로컬로 저장됩니다.",
+        s2Title: "2. 광고 및 제3자 서비스",
+        s2Body: "본 앱은 Google AdMob을 사용하여 광고(앱 오프닝, 전면, 선택형 보상형 광고)를 표시합니다. AdMob은 Google 개인정보 처리방침에 따라 기기 식별자 및 광고 상호작용 데이터를 수집할 수 있습니다.",
+        s3Title: "3. GDPR 및 동의 관리 (EEA/영국)",
+        s3Body: "유럽경제지역(EEA) 및 영국 사용자는 광고 SDK 초기화 전 Google UMP를 통해 동의를 요청합니다. 설정 메뉴에서 언제든 동의 설정을 변경할 수 있습니다.",
+        s4Title: "4. 아동 개인정보 보호",
+        s4Body: "본 앱은 만 13세 미만 아동을 대상으로 하지 않으며 아동의 개인정보를 고의로 수집하지 않습니다.",
+        s5Title: "5. 문의하기",
+        s5Body: "본 방침에 관한 문의는 다음 이메일로 연락해 주세요: "
+      },
+      es: {
+        label: "Español",
+        title: "Política de Privacidad",
+        updated: "Fecha de entrada en vigor: 2026-12-01",
+        intro: "TileGlint respeta tu privacidad. Esta política explica cómo se gestiona la información al usar nuestro juego móvil.",
+        s1Title: "1. Información que recopilamos",
+        s1Body: "No recopilamos, almacenamos ni vendemos directamente datos personales como tu nombre, dirección o teléfono. El progreso del juego se guarda localmente en tu dispositivo.",
+        s2Title: "2. Publicidad y servicios de terceros",
+        s2Body: "Nuestra aplicación utiliza Google AdMob para mostrar anuncios (de apertura, intersticiales y recompensados opcionales). AdMob puede recopilar identificadores del dispositivo y datos de interacción según la Política de Privacidad de Google.",
+        s3Title: "3. RGPD y consentimiento regional (EEE/Reino Unido)",
+        s3Body: "Para usuarios del Espacio Económico Europeo (EEE) y Reino Unido, utilizamos Google UMP para solicitar su consentimiento antes de inicializar los SDK de anuncios. Puede actualizar sus preferencias en Ajustes.",
+        s4Title: "4. Privacidad infantil",
+        s4Body: "Esta aplicación no está dirigida a menores de 13 años y no recopilamos intencionadamente datos personales de niños.",
+        s5Title: "5. Contacto",
+        s5Body: "Si tienes preguntas sobre esta Política de Privacidad, contáctanos en: "
+      }
+    };
+
+    function detectLang() {
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("zh")) {
+        return (nav.includes("tw") || nav.includes("hk") || nav.includes("hant")) ? "zh-TW" : "zh-CN";
+      }
+      if (nav.startsWith("ja")) return "ja";
+      if (nav.startsWith("ko")) return "ko";
+      if (nav.startsWith("es")) return "es";
+      return "en";
+    }
+
+    let currentLang = detectLang();
+
+    function render() {
+      const t = translations[currentLang] || translations.en;
+      const bar = document.getElementById("langBar");
+      bar.innerHTML = Object.keys(translations).map(key =>
+        `<button class="lang-btn ${key === currentLang ? 'active' : ''}" onclick="setLang('${key}')">${translations[key].label}</button>`
+      ).join("");
+
+      document.getElementById("policyContent").innerHTML = `
+        <h1>${t.title}</h1>
+        <div class="updated">${t.updated}</div>
+        <p>${t.intro}</p>
+        <h2>${t.s1Title}</h2>
+        <p>${t.s1Body}</p>
+        <h2>${t.s2Title}</h2>
+        <p>${t.s2Body}</p>
+        <h2>${t.s3Title}</h2>
+        <p>${t.s3Body}</p>
+        <h2>${t.s4Title}</h2>
+        <p>${t.s4Body}</p>
+        <h2>${t.s5Title}</h2>
+        <p>${t.s5Body}<a href="mailto:thjhsoft@gmail.com">thjhsoft@gmail.com</a></p>
+      `;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
